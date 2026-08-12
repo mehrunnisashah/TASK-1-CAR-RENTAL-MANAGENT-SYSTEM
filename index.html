@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoadWay — Car Rental Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar" id="navbar">
+  <div class="nav-inner container">
+    <a href="#home" class="logo">
+      <span class="logo-mark">R<span class="logo-dot">•</span>W</span>
+      <span class="logo-text">RoadWay</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#booking">Book a Car</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+      <a href="#booking" class="btn btn-primary btn-sm">Book Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Self-drive &amp; chauffeured rentals</p>
+      <h1>Your next route<br>starts <span class="accent-underline">here.</span></h1>
+      <p class="hero-sub">RoadWay puts a clean, well-maintained fleet at your fingertips — pick a car, pick your dates, and hit the road. No paperwork queues, no guesswork on price.</p>
+      <div class="hero-cta">
+        <a href="#fleet" class="btn btn-primary">Browse the Fleet</a>
+        <a href="#booking" class="btn btn-outline">Book a Car</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Cars in fleet</span></div>
+        <div class="stat"><span class="stat-num">18</span><span class="stat-label">Cities covered</span></div>
+        <div class="stat"><span class="stat-num">4.8<span class="stat-star">★</span></span><span class="stat-label">Average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="route-card">
+        <div class="route-line-wrap">
+          <svg class="route-line" viewBox="0 0 240 40" preserveAspectRatio="none">
+            <line x1="0" y1="20" x2="240" y2="20" stroke-dasharray="6 8"/>
+          </svg>
+          <svg class="route-car" viewBox="0 0 48 24" fill="none">
+            <rect x="6" y="8" width="30" height="10" rx="3" fill="currentColor"/>
+            <path d="M10 8 L15 2 H29 L34 8" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="14" cy="19" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="19" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <p class="route-from">Pickup — Lahore</p>
+        <p class="route-to">Drop-off — Islamabad</p>
+        <div class="route-price">
+          <span class="route-price-label">Estimated fare</span>
+          <span class="route-price-num">Rs 8,500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <p class="eyebrow">Why RoadWay</p>
+      <h2>Renting a car shouldn't feel like a negotiation.</h2>
+      <p>We started RoadWay because booking a rental usually meant phone calls, hidden fees, and a car that didn't match the photos. Every listing here shows the real price per day, real availability, and real specs — so the only decision left is which car fits your trip.</p>
+    </div>
+    <div class="about-points reveal">
+      <div class="point">
+        <span class="point-num">01</span>
+        <div><h3>Transparent pricing</h3><p>Price per day is shown upfront — no surprise charges at pickup.</p></div>
+      </div>
+      <div class="point">
+        <span class="point-num">02</span>
+        <div><h3>Verified fleet</h3><p>Every car is inspected and serviced before it's listed as available.</p></div>
+      </div>
+      <div class="point">
+        <span class="point-num">03</span>
+        <div><h3>Flexible booking</h3><p>Change dates or swap your car up to 24 hours before pickup.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fleet" id="fleet">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Available now</p>
+      <h2>Find your car</h2>
+    </div>
+    <div class="fleet-controls reveal">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="text" id="searchInput" placeholder="Search by name or model…">
+      </div>
+      <select id="typeFilter">
+        <option value="all">All types</option>
+        <option value="Sedan">Sedan</option>
+        <option value="SUV">SUV</option>
+        <option value="Hatchback">Hatchback</option>
+        <option value="Luxury">Luxury</option>
+        <option value="Sports">Sports</option>
+      </select>
+      <select id="priceFilter">
+        <option value="all">Any price</option>
+        <option value="low">Under Rs 6,000/day</option>
+        <option value="mid">Rs 6,000 – 10,000/day</option>
+        <option value="high">Above Rs 10,000/day</option>
+      </select>
+    </div>
+    <div class="fleet-grid" id="fleetGrid"></div>
+    <p class="no-results" id="noResults" hidden>No cars match that search. Try a different model or filter.</p>
+  </div>
+</section>
+<section class="booking" id="booking">
+  <div class="container booking-grid">
+    <div class="booking-copy reveal">
+      <p class="eyebrow">Reserve in minutes</p>
+      <h2>Book your car</h2>
+      <p>Fill in your details and travel dates. We'll hold the car for you and confirm by phone within the hour.</p>
+      <ul class="booking-list">
+        <li>Free cancellation up to 24 hours before pickup</li>
+        <li>No credit card required to reserve</li>
+        <li>Instant confirmation on submission</li>
+      </ul>
+    </div>
+    <form class="booking-form reveal" id="bookingForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Your full name">
+          <span class="error-msg" id="err-fullName"></span>
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="03XXXXXXXXX">
+          <span class="error-msg" id="err-phone"></span>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+        <span class="error-msg" id="err-email"></span>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="pickupDate">Pickup date</label>
+          <input type="date" id="pickupDate" name="pickupDate">
+          <span class="error-msg" id="err-pickupDate"></span>
+        </div>
+        <div class="form-field">
+          <label for="returnDate">Return date</label>
+          <input type="date" id="returnDate" name="returnDate">
+          <span class="error-msg" id="err-returnDate"></span>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="carSelect">Choose a car</label>
+        <select id="carSelect" name="carSelect"></select>
+        <span class="error-msg" id="err-carSelect"></span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Submit Booking Request</button>
+      <p class="form-success" id="formSuccess" hidden>✓ Booking request received — we'll confirm shortly.</p>
+    </form>
+  </div>
+</section>
+<section class="history" id="history" hidden>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">This device</p>
+      <h2>Your recent bookings</h2>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="logo-mark">R<span class="logo-dot">•</span>W</span>
+      <p>Booking journeys across Pakistan, one car at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#booking">Book a Car</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+923001234567">+92 300 1234567</a>
+      <a href="mailto:hello@roadway.pk">hello@roadway.pk</a>
+      <span>Lahore, Pakistan</span>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="LinkedIn">LI</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>© 2026 RoadWay. Built as a student internship project.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
